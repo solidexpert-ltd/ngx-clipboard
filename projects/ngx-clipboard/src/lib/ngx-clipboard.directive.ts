@@ -12,20 +12,23 @@ import {
 import { IClipboardResponse } from './interface';
 import { ClipboardService } from './ngx-clipboard.service';
 
-@Directive({ selector: '[ngxClipboard]' })
+@Directive({
+    selector: '[ngxClipboard]',
+    standalone: false
+})
 export class ClipboardDirective implements OnInit, OnDestroy {
     // https://github.com/maxisam/ngx-clipboard/issues/239#issuecomment-623330624
     // eslint-disable-next-line @angular-eslint/no-input-rename
     @Input('ngxClipboard')
     public targetElm: HTMLInputElement | HTMLTextAreaElement | undefined | '';
     @Input()
-    public container: HTMLElement;
+    public container?: HTMLElement;
 
     @Input()
     public cbContent: string | undefined;
 
     @Input()
-    public cbSuccessMsg: string;
+    public cbSuccessMsg?: string;
 
     @Output()
     public cbOnSuccess: EventEmitter<IClipboardResponse> = new EventEmitter<IClipboardResponse>();
@@ -33,7 +36,7 @@ export class ClipboardDirective implements OnInit, OnDestroy {
     @Output()
     public cbOnError: EventEmitter<any> = new EventEmitter<any>();
 
-    private clickListener: () => void;
+    private clickListener?: () => void;
 
     constructor(
         private ngZone: NgZone,

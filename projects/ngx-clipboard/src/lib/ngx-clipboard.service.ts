@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Inject, Injectable, NgZone, Optional } from '@angular/core';
+
+import { Inject, Injectable, NgZone, Optional, DOCUMENT } from '@angular/core';
 import { WINDOW } from 'ngx-window-token';
 import { Observable, Subject } from 'rxjs';
 
@@ -81,17 +81,18 @@ export class ClipboardService {
      * Creates a fake textarea element, sets its value from `text` property,
      * and makes a selection on it.
      */
-    public copyFromContent(content: string, container: HTMLElement = this.document.body): boolean {
+    public copyFromContent(content: string, container?: HTMLElement): boolean {
+        const host: HTMLElement = container ?? this.document.body;
         // check if the temp textarea still belongs to the current container.
         // In case we have multiple places using ngx-clipboard, one is in a modal using container but the other one is not.
-        if (this.tempTextArea && !container.contains(this.tempTextArea)) {
+        if (this.tempTextArea && !host.contains(this.tempTextArea)) {
             this.destroy(this.tempTextArea.parentElement || undefined);
         }
 
         if (!this.tempTextArea) {
             this.tempTextArea = this.createTempTextArea(this.document, this.window);
             try {
-                container.appendChild(this.tempTextArea);
+                host.appendChild(this.tempTextArea);
             } catch (error) {
                 throw new Error('Container should be a Dom element');
             }
@@ -108,9 +109,10 @@ export class ClipboardService {
     /**
      * Remove temporary textarea if any exists.
      */
-    public destroy(container: HTMLElement = this.document.body): void {
+    public destroy(container?: HTMLElement): void {
+        const host: HTMLElement = container ?? this.document.body;
         if (this.tempTextArea) {
-            container.removeChild(this.tempTextArea);
+            host.removeChild(this.tempTextArea);
             // removeChild doesn't remove the reference from memory
             this.tempTextArea = undefined;
         }
@@ -171,7 +173,7 @@ export class ClipboardService {
      * to the response.
      */
     public pushCopyResponse(response: IClipboardResponse): void {
-        if (this.copySubject.observers.length > 0) {
+        if (this.copySubject.observed) {
             this.ngZone.run(() => {
                 this.copySubject.next(response);
             });

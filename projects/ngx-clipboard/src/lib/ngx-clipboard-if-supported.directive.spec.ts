@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClipboardModule } from './ngx-clipboard.module';
@@ -7,7 +7,9 @@ import { ClipboardService } from './ngx-clipboard.service';
 @Component({
     // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'test-cmp',
-    template: `<span *ngxClipboardIfSupported ngxClipboard cbContent="Foo Bar"> Copy Foo Bar </span>`
+    template: `<span *ngxClipboardIfSupported ngxClipboard cbContent="Foo Bar"> Copy Foo Bar </span>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 class TestComponent {}
 
@@ -26,7 +28,7 @@ describe('ngxClipboardIfSupported directive', () => {
             imports: [ClipboardModule]
         });
 
-        clipboardService = TestBed.get(ClipboardService);
+        clipboardService = TestBed.inject(ClipboardService);
         fixture = createTestComponent();
         spy = spyOnProperty(clipboardService, 'isSupported', 'get');
     });

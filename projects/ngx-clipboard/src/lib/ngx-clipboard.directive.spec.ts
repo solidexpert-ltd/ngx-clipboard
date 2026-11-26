@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
@@ -14,11 +13,13 @@ import { ClipboardService } from './ngx-clipboard.service';
 @Component({
     // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'test-clipboard',
-    template: ` <span>PlaceHolder HTML to be Replaced</span> `
+    template: ` <span>PlaceHolder HTML to be Replaced</span> `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TestClipboardComponent {
     public text = 'text';
-    public isCopied: boolean;
+    public isCopied = false;
     public copySuccessMsg = 'copySuccessMsg';
 }
 

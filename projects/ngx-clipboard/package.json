@@ -1,35 +1,43 @@
 {
-    "name": "ngx-clipboard",
-    "description": "angular 2 clipboard",
-    "version": "16.1.1",
+    "name": "@solidexpert/ngx-clipboard",
+    "description": "Angular clipboard directive and service. Maintained by solidexpert-ltd. Originally ngx-clipboard by Sam Lin (maxisam/ngx-clipboard).",
+    "version": "22.0.0",
     "author": {
         "name": "Sam Lin",
         "email": "maxisam@gmail.com"
     },
-    "homepage": "https://github.com/maxisam/ngx-clipboard",
+    "contributors": [
+        "solidexpert-ltd (https://github.com/solidexpert-ltd)"
+    ],
+    "homepage": "https://github.com/solidexpert-ltd/ngx-clipboard",
     "license": "MIT",
+    "engines": {
+        "node": "^22.22.3 || ^24.15.0 || >=26"
+    },
     "publishConfig": {
         "registry": "https://registry.npmjs.org/",
         "access": "public"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/maxisam/ngx-clipboard"
+        "url": "git+https://github.com/solidexpert-ltd/ngx-clipboard.git"
     },
     "bugs": {
-        "url": "https://github.com/maxisam/ngx-clipboard/issues"
+        "url": "https://github.com/solidexpert-ltd/ngx-clipboard/issues"
     },
     "keywords": [
         "angular",
         "clipboard",
-        "copy"
+        "copy",
+        "ngx-clipboard"
     ],
     "dependencies": {
         "ngx-window-token": ">=7.0.0",
         "tslib": "^2.0.0"
     },
     "peerDependencies": {
-        "@angular/common": ">=13.0.0",
-        "@angular/core": ">=13.0.0"
+        "@angular/common": "^22.0.0",
+        "@angular/core": "^22.0.0",
+        "rxjs": "^7.8.2"
     }
 }

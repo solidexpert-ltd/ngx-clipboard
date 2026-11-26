@@ -1,16 +1,14 @@
-[![Financial Contributors on Open Collective](https://opencollective.com/ngx-clipboard/all/badge.svg?label=financial+contributors)](https://opencollective.com/ngx-clipboard)
-[![ngx-clipboard](https://github.com/maxisam/ngx-clipboard/actions/workflows/ngx-clipboard.yml/badge.svg)](https://github.com/maxisam/ngx-clipboard/actions/workflows/ngx-clipboard.yml)
-[![npm](https://img.shields.io/npm/dt/ngx-clipboard.svg?style=flat-square)](https://www.npmjs.com/package/ngx-clipboard)
-[![GitHub release](https://img.shields.io/github/release/maxisam/ngx-clipboard.svg?style=flat-square)](https://github.com/maxisam/ngx-clipboard/releases)
-[![npm](https://img.shields.io/npm/l/ngx-clipboard.svg?style=flat-square)]()
+# @solidexpert/ngx-clipboard
+
+Angular clipboard directive and service, maintained by [solidexpert-ltd](https://github.com/solidexpert-ltd).
+
+This package continues [maxisam/ngx-clipboard](https://github.com/maxisam/ngx-clipboard) (npm `ngx-clipboard`, originally by Sam Lin). Copyright stays with the original authors. See [LICENSE](LICENSE).
+
+Built for Angular 22. The directive selector is **ngxClipboard**.
 
 # ngx-clipboard , F.K.A [angular2-clipboard](https://www.npmjs.com/package/angular2-clipboard)
 
 From 6.0.0, there is no other JS dependency anymore. Just Angular.
-
-It works with angular version 2.0.0 and up
-
-To make more sense with the future versioning scheme of Angular, the directive selector is now rename to **ngxClipboard**
 
 ## Dependencies
 
@@ -20,7 +18,8 @@ To make more sense with the future versioning scheme of Angular, the directive s
 -   If you need to use it on 8.x, please use version 12.x.x.
 -   If you need to use it on 9.x, please use version 13.x.x.
 -   If you need to use it on 10.x - 12.x, please use version 14.0.2.
--   If you need to use it on 13.x, please use version 15.x.x. (Also thanks https://github.com/arturovt for updating & tuning)
+-   If you need to use it on 13.x, please use version 15.x.x of the original `ngx-clipboard` package. (Also thanks https://github.com/arturovt for updating & tuning)
+-   Angular 22: use `@solidexpert/ngx-clipboard`.
 
 The code are pretty much the same, in v8.0.0 it uses InjectionToken which requires angular4 and above.
 
@@ -29,13 +28,13 @@ The code are pretty much the same, in v8.0.0 it uses InjectionToken which requir
 You can get it on npm.
 
 ```bat
-npm install ngx-clipboard --save
+npm install @solidexpert/ngx-clipboard --save
 ```
 
 Open your module file e.g `app.module.ts` and update **imports** array
 
 ```ts
-import { ClipboardModule } from 'ngx-clipboard';
+import { ClipboardModule } from '@solidexpert/ngx-clipboard';
 ...
 imports: [
 ...
@@ -87,7 +86,7 @@ You can assign the parent **container** to avoid focus trapper issue, #145
 -   Using `copy` from `ClipboardService` to copy any text you dynamically created.
 
 ```ts
-import { ClipboardService } from 'ngx-clipboard'
+import { ClipboardService } from '@solidexpert/ngx-clipboard'
 
 ...
 

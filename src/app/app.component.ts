@@ -1,18 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { ClipboardService } from 'ngx-clipboard';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ClipboardService } from '@solidexpert/ngx-clipboard';
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css']
+    styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit {
-    text1: string;
-    text2: string;
-    textModal: string;
-    isCopied1: boolean;
-    isCopied2: boolean;
-    isCopied3: boolean;
+    text1 = '';
+    text2 = '';
+    textModal = '';
+    isCopied1 = false;
+    isCopied2 = false;
+    isCopied3 = false;
     basic = false;
     constructor(private _clipboardService: ClipboardService) {}
 

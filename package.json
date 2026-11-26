@@ -1,60 +1,41 @@
 {
     "name": "library-host",
     "version": "0.0.0",
+    "private": true,
     "engines": {
-        "node": ">=14.20.0"
+        "node": "^22.22.3 || ^24.15.0 || >=26"
     },
     "scripts": {
-        "prepare": "husky install",
         "ng": "ng",
-        "prettier": "prettier --write \"**/*.{json,md,ts,html,component.html}\"",
         "start": "ng serve",
-        "build": "ng build ngx-clipboard --configuration production && yarn build-copy",
-        "tslint-check": "tslint-config-prettier-check ./tslint.json",
-        "test": "ng test ngx-clipboard",
+        "build": "ng build ngx-clipboard --configuration production && npm run build-copy",
+        "test": "ng test ngx-clipboard --configuration=ci",
         "test:watch": "ng test ngx-clipboard --watch",
-        "lint": "ng lint ngx-clipboard",
-        "publish:lib": "yarn publish ./dist/lib",
-        "publish:lib:next": "yarn publish ./dist/lib --tag next",
-        "build-copy": "cpx \"./README.md\" \"./dist/lib\"",
-        "e2e": "ng e2e"
+        "build-copy": "cpx \"./README.md\" \"./dist/lib\" && cpx \"./LICENSE\" \"./dist/lib\""
     },
-    "private": true,
     "dependencies": {
-        "@angular/animations": "^15.1.4",
-        "@angular/common": "^15.1.4",
-        "@angular/compiler": "^15.1.4",
-        "@angular/core": "^15.1.4",
-        "@angular/forms": "^15.1.4",
-        "@angular/platform-browser": "^15.1.4",
-        "@angular/platform-browser-dynamic": "^15.1.4",
-        "@angular/router": "^15.1.4",
-        "ngx-clipboard": "15.0.0",
+        "@angular/animations": "22.3.0",
+        "@angular/common": "22.3.0",
+        "@angular/compiler": "22.3.0",
+        "@angular/core": "22.3.0",
+        "@angular/forms": "22.3.0",
+        "@angular/platform-browser": "22.3.0",
+        "@angular/platform-browser-dynamic": "22.3.0",
+        "@angular/router": "22.3.0",
         "ngx-window-token": "7.0.0",
-        "rxjs": "~7.4.0",
+        "rxjs": "^7.8.2",
         "tslib": "^2.3.1",
-        "zone.js": "~0.11.4"
+        "zone.js": "~0.16.3"
     },
     "devDependencies": {
-        "@angular-devkit/build-angular": "^15.1.5",
-        "@angular-eslint/builder": "15.2.1",
-        "@angular-eslint/eslint-plugin": "15.2.1",
-        "@angular-eslint/eslint-plugin-template": "15.2.1",
-        "@angular-eslint/schematics": "15.2.1",
-        "@angular-eslint/template-parser": "15.2.1",
-        "@angular/cli": "^15.1.5",
-        "@angular/compiler-cli": "^15.1.4",
-        "@angular/language-service": "^15.1.4",
+        "@angular-devkit/build-angular": "22.3.0",
+        "@angular/cli": "22.3.0",
+        "@angular/compiler-cli": "22.3.0",
+        "@angular/language-service": "22.3.0",
         "@types/jasmine": "~3.10.2",
-        "@types/jasminewd2": "~2.0.10",
-        "@types/node": "^16.11.7",
-        "@typescript-eslint/eslint-plugin": "^5.43.0",
-        "@typescript-eslint/parser": "^5.43.0",
+        "@types/node": "^22.19.0",
         "cpx": "^1.5.0",
-        "eslint": "^8.28.0",
-        "eslint-config-prettier": "^8.3.0",
-        "eslint-plugin-prettier": "^4.0.0",
-        "husky": "8.0.3",
+        "istanbul-lib-instrument": "^6.0.3",
         "jasmine-core": "~3.10.1",
         "jasmine-spec-reporter": "~7.0.0",
         "karma": "~6.3.9",
@@ -62,17 +43,16 @@
         "karma-coverage-istanbul-reporter": "~3.0.3",
         "karma-jasmine": "~4.0.1",
         "karma-jasmine-html-reporter": "^1.7.0",
-        "ng-packagr": "^15.1.2",
-        "lint-staged": "13.1.1",
+        "ng-packagr": "22.3.0",
         "prettier": "2.4.1",
-        "protractor": "~7.0.0",
         "ts-node": "~10.4.0",
-        "typescript": "~4.8.4"
+        "typescript": "~6.0.3"
     },
-    "lint-staged": {
-        "*.{json,md,ts,html,component.html}": [
-            "prettier --write"
-        ]
-    },
-    "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
+    "allowScripts": {
+        "esbuild@0.28.2": true,
+        "@parcel/watcher@2.6.0": true,
+        "lmdb@3.5.9": true,
+        "msgpackr-extract@3.0.7": true,
+        "core-js@2.6.12": true
+    }
 }
