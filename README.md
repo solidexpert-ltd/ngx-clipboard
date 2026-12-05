@@ -1,5 +1,11 @@
 # @solidexpert/ngx-clipboard
 
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fngx-clipboard?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/ngx-clipboard) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/ngx-clipboard) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/ngx-clipboard](https://docs.solid.expert/library/ngx-clipboard) · **npm:** [`@solidexpert/ngx-clipboard`](https://www.npmjs.com/package/@solidexpert/ngx-clipboard) · **GitHub:** [solidexpert-ltd/ngx-clipboard](https://github.com/solidexpert-ltd/ngx-clipboard) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 Angular clipboard directive and service, maintained by [solidexpert-ltd](https://github.com/solidexpert-ltd).
 
 This package continues [maxisam/ngx-clipboard](https://github.com/maxisam/ngx-clipboard) (npm `ngx-clipboard`, originally by Sam Lin). Copyright stays with the original authors. See [LICENSE](LICENSE).
